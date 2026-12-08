@@ -1,0 +1,26 @@
+INFO:     Started server process [556]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43404 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43412 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43418 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43432 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43446 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43456 - "GET /files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43472 - "GET /convert/valid_long_silence.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35420 - "GET /convert/tail_truncated.wav HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:35430 - "GET /convert/valid_long_silence.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35440 - "GET /convert/error_oob.wav HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:35452 - "GET /convert/error_padding.wav HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:35454 - "GET /convert/error_trunc.wav HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:35462 - "GET /convert/does_not_exist.wav HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56038 - "GET /convert/valid_long_silence.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56048 - "GET /convert/tail_truncated.wav HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:56054 - "GET /convert/..%5C..%5Cetc%5Cpasswd HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:56058 - "GET /convert/nope.wav HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:46358 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [556]

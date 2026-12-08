@@ -1,0 +1,12 @@
+.git
+.gitignore
+reports/out
+reports/metrics*.jsonl
+reports/server.log
+work/wavl-*.wav
+__pycache__
+**/__pycache__
+*.pyc
+.venv
+venv
+/tmp

@@ -1,0 +1,132 @@
+{
+  "description": "wavl 转制任务样例清单（由 scripts/make_samples.py 生成）",
+  "format": {
+    "encoding": "RIFF/WAVE with one LIST/wavl",
+    "wFormatTag": 1,
+    "channels": 1,
+    "bits_per_sample": 16,
+    "sample_rate": 8000
+  },
+  "valid": {
+    "file": "valid_long_silence.wav",
+    "input_bytes": 98,
+    "data_samples": 8,
+    "data_values_int16": [
+      0,
+      120,
+      -240,
+      360,
+      -480,
+      600,
+      -720,
+      4660
+    ],
+    "last_sample_hex_le": "3412",
+    "slnt_declared_samples": 134217720,
+    "expanded_total_samples": 134217728,
+    "expanded_pcm_bytes": 268435456,
+    "output_wav_bytes": 268435500,
+    "expected_output_sha256": "2530eb4877b993c1c0409b41fd0cbbecfcba87c8dd2bdacb98c912e61aa9ab57",
+    "offsets": {
+      "riff_header_offset": 0,
+      "wave_magic_offset": 8,
+      "fmt_chunk_offset": 12,
+      "junk_chunk_offset": 36,
+      "list_chunk_offset": 50,
+      "wavl_type_offset": 58,
+      "data_chunk_offset": 62,
+      "data_payload_offset": 70,
+      "slnt_chunk_offset": 86,
+      "slnt_count_offset": 94,
+      "file_size": 98
+    },
+    "expected_error": null
+  },
+  "tail_truncated": {
+    "file": "tail_truncated.wav",
+    "source": "valid_long_silence.wav",
+    "input_bytes": 96,
+    "cut_from_valid_bytes": 2,
+    "offsets": {
+      "riff_header_offset": 0,
+      "wave_magic_offset": 8,
+      "fmt_chunk_offset": 12,
+      "junk_chunk_offset": 36,
+      "list_chunk_offset": 50,
+      "wavl_type_offset": 58,
+      "data_chunk_offset": 62,
+      "data_payload_offset": 70,
+      "slnt_chunk_offset": 86,
+      "slnt_count_offset": 94,
+      "file_size": 96
+    },
+    "expected_error": {
+      "code": "TRUNCATED",
+      "offset": 96,
+      "note": "RIFF 声明结束 98 > 文件 96，尾部截断"
+    }
+  },
+  "error_padding": {
+    "file": "error_padding.wav",
+    "input_bytes": 49,
+    "offsets": {
+      "riff_header_offset": 0,
+      "wave_magic_offset": 8,
+      "fmt_chunk_offset": 12,
+      "junk_chunk_offset": 36,
+      "list_chunk_offset": -1,
+      "wavl_type_offset": -1,
+      "data_chunk_offset": -1,
+      "data_payload_offset": -1,
+      "slnt_chunk_offset": -1,
+      "slnt_count_offset": -1,
+      "file_size": 49
+    },
+    "expected_error": {
+      "code": "MISSING_PADDING",
+      "offset": 49
+    }
+  },
+  "error_oob": {
+    "file": "error_oob.wav",
+    "input_bytes": 72,
+    "offsets": {
+      "riff_header_offset": 0,
+      "wave_magic_offset": 8,
+      "fmt_chunk_offset": 12,
+      "junk_chunk_offset": -1,
+      "list_chunk_offset": 36,
+      "wavl_type_offset": 44,
+      "data_chunk_offset": 48,
+      "data_payload_offset": 56,
+      "slnt_chunk_offset": -1,
+      "slnt_count_offset": -1,
+      "file_size": 72
+    },
+    "expected_error": {
+      "code": "OUT_OF_BOUNDS",
+      "offset": 48
+    }
+  },
+  "error_trunc": {
+    "file": "error_trunc.wav",
+    "input_bytes": 41,
+    "offsets": {
+      "riff_header_offset": 0,
+      "wave_magic_offset": 8,
+      "fmt_chunk_offset": 12,
+      "junk_chunk_offset": 36,
+      "list_chunk_offset": -1,
+      "wavl_type_offset": -1,
+      "data_chunk_offset": -1,
+      "data_payload_offset": -1,
+      "slnt_chunk_offset": -1,
+      "slnt_count_offset": -1,
+      "file_size": 41
+    },
+    "expected_error": {
+      "code": "CHUNK_HEADER_TRUNCATED",
+      "offset": 36
+    }
+  }
+}

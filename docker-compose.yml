@@ -1,0 +1,40 @@
+# wavl 转制台 —— Docker Compose 交付编排
+#
+# 启动：  docker compose up --build
+# 文档：  http://localhost:8000/docs
+# 试转：  在 /docs 的 GET /convert/{filename} 中输入
+#         valid_long_silence.wav（合法，展开 256 MiB）
+#         tail_truncated.wav   （尾部截断，返回带 offset 的错误）
+# 客户端：python3 scripts/client_example.py valid_long_silence.wav
+# 试跑：  python3 scripts/run_trial.py
+services:
+  wavl-converter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wavl-converter:1.0.0
+    container_name: wavl-converter
+    ports:
+      - "8000:8000"
+    volumes:
+      # 只读卷：老录音机录音所在，服务绝不写入。
+      - ./samples/input:/data/input:ro
+      # 临时 WAV 落盘卷（转制后随响应删除；峰值由应用与试跑脚本记录）。
+      - ./work:/data/work
+      # 指标 JSONL 与试跑报告输出到宿主机。
+      - ./reports:/data/reports
+    environment:
+      WAVL_INPUT_DIR: /data/input
+      WAVL_WORK_DIR: /data/work
+      WAVL_METRICS_FILE: /data/reports/metrics.jsonl
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); raise SystemExit(0 if r.status==200 else 1)"
+      interval: 5s
+      timeout: 3s
+      start_period: 5s
+      retries: 20

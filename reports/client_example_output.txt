@@ -1,0 +1,33 @@
+### client_example valid_long_silence.wav (final code)
+HTTP 200  Content-Type=audio/wav
+Content-Length=268435500  实际落盘=268435500 字节
+响应头等待 TTFB(headers) = 227.9 ms
+WAV 首字节等待 TTFB(body) = 228.3 ms
+总下载耗时 = 1.00 s（有效吞吐约 257.0 MiB/s）
+X-Wavl-Pcm-Bytes = 268435456
+X-Wavl-Temp-Peak-Bytes = 268435500
+SHA-256 = 2530eb4877b993c1c0409b41fd0cbbecfcba87c8dd2bdacb98c912e61aa9ab57
+输出文件: /workspace/reports/out/valid_long_silence.wav
+WAV 参数: 1 ch, 16 bit, 8000 Hz, 134217728 frames
+对照 manifest: 大小 一致；SHA-256 一致
+
+### client_example tail_truncated.wav
+HTTP 400（响应头等待 4.2 ms，总耗时 4.2 ms）
+{
+  "ok": false,
+  "filename": "tail_truncated.wav",
+  "code": "TRUNCATED",
+  "message": "RIFF 声明容器结束于偏移 98，但文件仅 96 字节（尾部截断或声明越界）",
+  "offset": 96,
+  "declared_end": 98,
+  "file_size": 96
+}
+
+→ 错误偏移 offset = 96（code=TRUNCATED）
+
+### backslash traversal status
+HTTP 400
+{"ok":false,"filename":"..\\..\\etc\\passwd","code":"INVALID_FILENAME","message":"只接受输入卷内的裸文件名，不允许包含路径分隔符","offset":0}
+### missing file status
+HTTP 404
+{"ok":false,"filename":"nope.wav","code":"FILE_NOT_FOUND","message":"只读卷 /workspace/samples/input 中不存在文件 'nope.wav'","offset":0}

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 运行时产物（样例输入与 manifest 很小且是交付物，需要入库）
+work/wavl-*.wav
+reports/out/
+reports/metrics.jsonl
+reports/metrics.local.jsonl
+reports/server.log
+
+# 编辑器/系统
+.DS_Store
