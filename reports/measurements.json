@@ -1,11 +1,11 @@
 {
   "base": "http://127.0.0.1:8000",
-  "started_at": 1796757043.234286,
+  "started_at": 1796764764.6671715,
   "scenarios": [
     {
       "name": "openapi",
       "status": 200,
-      "ms": 2.8,
+      "ms": 5.9,
       "paths": [
         "/convert/{filename}",
         "/files",
@@ -29,10 +29,10 @@
       "name": "valid_run1",
       "filename": "valid_long_silence.wav",
       "status": 200,
-      "ttfb_headers_ms": 395.43,
-      "ttfb_first_body_ms": 397.71,
-      "total_ms": 1145.6,
-      "throughput_mib_s": 223.46,
+      "ttfb_headers_ms": 693.2,
+      "ttfb_first_body_ms": 695.16,
+      "total_ms": 1289.38,
+      "throughput_mib_s": 198.55,
       "content_type": "audio/wav",
       "content_length_header": 268435500,
       "x_pcm_bytes": 268435456,
@@ -51,8 +51,8 @@
       "name": "tail_truncated",
       "filename": "tail_truncated.wav",
       "status": 400,
-      "ttfb_headers_ms": 4.45,
-      "total_ms": 4.63,
+      "ttfb_headers_ms": 2.51,
+      "total_ms": 2.59,
       "error": {
         "ok": false,
         "filename": "tail_truncated.wav",
@@ -60,17 +60,18 @@
         "message": "RIFF 声明容器结束于偏移 98，但文件仅 96 字节（尾部截断或声明越界）",
         "offset": 96,
         "declared_end": 98,
-        "file_size": 96
+        "file_size": 96,
+        "revision": 2
       }
     },
     {
       "name": "valid_run2",
       "filename": "valid_long_silence.wav",
       "status": 200,
-      "ttfb_headers_ms": 226.08,
-      "ttfb_first_body_ms": 226.58,
-      "total_ms": 975.59,
-      "throughput_mib_s": 262.41,
+      "ttfb_headers_ms": 242.03,
+      "ttfb_first_body_ms": 242.43,
+      "total_ms": 925.17,
+      "throughput_mib_s": 276.71,
       "content_type": "audio/wav",
       "content_length_header": 268435500,
       "x_pcm_bytes": 268435456,
@@ -89,8 +90,8 @@
       "name": "error_oob",
       "filename": "error_oob.wav",
       "status": 400,
-      "ttfb_headers_ms": 2.86,
-      "total_ms": 2.99,
+      "ttfb_headers_ms": 2.13,
+      "total_ms": 2.21,
       "error": {
         "ok": false,
         "filename": "error_oob.wav",
@@ -100,15 +101,16 @@
         "chunk_offset": 48,
         "declared_end": 156,
         "limit": 72,
-        "file_size": 72
+        "file_size": 72,
+        "revision": 3
       }
     },
     {
       "name": "error_padding",
       "filename": "error_padding.wav",
       "status": 400,
-      "ttfb_headers_ms": 2.42,
-      "total_ms": 2.53,
+      "ttfb_headers_ms": 1.94,
+      "total_ms": 2.03,
       "error": {
         "ok": false,
         "filename": "error_padding.wav",
@@ -118,15 +120,16 @@
         "chunk_offset": 36,
         "declared_end": 50,
         "limit": 49,
-        "file_size": 49
+        "file_size": 49,
+        "revision": 4
       }
     },
     {
       "name": "error_trunc",
       "filename": "error_trunc.wav",
       "status": 400,
-      "ttfb_headers_ms": 2.48,
-      "total_ms": 2.59,
+      "ttfb_headers_ms": 1.97,
+      "total_ms": 2.05,
       "error": {
         "ok": false,
         "filename": "error_trunc.wav",
@@ -135,15 +138,16 @@
         "offset": 36,
         "chunk_offset": 36,
         "limit": 41,
-        "file_size": 41
+        "file_size": 41,
+        "revision": 5
       }
     },
     {
       "name": "not_found",
       "filename": "does_not_exist.wav",
       "status": 404,
-      "ttfb_headers_ms": 2.31,
-      "total_ms": 2.45,
+      "ttfb_headers_ms": 1.77,
+      "total_ms": 1.84,
       "error": {
         "ok": false,
         "filename": "does_not_exist.wav",
@@ -182,7 +186,7 @@
     {
       "name": "截断错误后再次转制合法版成功（接口无状态、可连续服务）",
       "ok": true,
-      "detail": "status=200 ttfb=226.58 ms"
+      "detail": "status=200 ttfb=242.43 ms"
     },
     {
       "name": "两次合法转制输出 SHA-256 相同（确定性）",
@@ -215,14 +219,14 @@
       "detail": "host_peak=48.1 MiB, vmHWM=48.1 MiB"
     }
   ],
-  "finished_at": 1796757045.5620797,
-  "duration_s": 2.14,
+  "finished_at": 1796764767.0860198,
+  "duration_s": 2.24,
   "host_rss": {
-    "server_pid": 556,
-    "peak_vmRSS_kb": 49296,
-    "peak_vmRSS_mib": 48.14,
-    "final_vmHWM_kb": 49296,
-    "final_vmHWM_mib": 48.14,
+    "server_pid": 750,
+    "peak_vmRSS_kb": 49264,
+    "peak_vmRSS_mib": 48.11,
+    "final_vmHWM_kb": 49264,
+    "final_vmHWM_mib": 48.11,
     "limit_mib": 128
   },
   "temp_file": {
@@ -230,32 +234,33 @@
     "peak_bytes": 268435500,
     "peak_mib": 256.0,
     "peak_files_sample": [
-      "wavl-xx8rudt3.wav=268435500"
+      "wavl-_lvcc3gg.wav=268435500"
     ]
   },
   "metric_records": [
     {
-      "duration_ms": 391.7,
+      "duration_ms": 685.1,
       "event": "convert",
       "filename": "valid_long_silence.wav",
       "input_size": 98,
       "ok": true,
       "output_bytes": 268435500,
       "pcm_bytes": 268435456,
-      "request_id": "b7229147c3a3",
-      "rss_peak_sampled_kb": 47952,
+      "request_id": "3d7f2e719119",
+      "revision": 1,
+      "rss_peak_sampled_kb": 47896,
       "sample_rate": 8000,
       "stage": "done",
       "temp_peak_bytes": 268435500,
-      "ts": 1796757043.8177068,
-      "vm_hwm_kb": 48572,
-      "vm_peak_kb": 267312,
-      "vm_rss_now_kb": 46924
+      "ts": 1796764765.5513332,
+      "vm_hwm_kb": 48520,
+      "vm_peak_kb": 267336,
+      "vm_rss_now_kb": 46868
     },
     {
       "code": "TRUNCATED",
       "declared_end": 98,
-      "duration_ms": 1.6,
+      "duration_ms": 0.8,
       "event": "convert",
       "file_size": 96,
       "filename": "tail_truncated.wav",
@@ -263,37 +268,39 @@
       "message": "RIFF 声明容器结束于偏移 98，但文件仅 96 字节（尾部截断或声明越界）",
       "offset": 96,
       "ok": false,
-      "request_id": "930016c1fd93",
-      "rss_peak_sampled_kb": 47232,
+      "request_id": "bfe1b74a68f1",
+      "revision": 2,
+      "rss_peak_sampled_kb": 47176,
       "stage": "validate",
-      "ts": 1796757044.5729728,
-      "vm_hwm_kb": 48572,
-      "vm_peak_kb": 276564,
-      "vm_rss_now_kb": 47236
+      "ts": 1796764766.1511624,
+      "vm_hwm_kb": 48520,
+      "vm_peak_kb": 276588,
+      "vm_rss_now_kb": 47184
     },
     {
-      "duration_ms": 223.5,
+      "duration_ms": 240.0,
       "event": "convert",
       "filename": "valid_long_silence.wav",
       "input_size": 98,
       "ok": true,
       "output_bytes": 268435500,
       "pcm_bytes": 268435456,
-      "request_id": "72fa0b0d35bb",
-      "rss_peak_sampled_kb": 49292,
+      "request_id": "3a0dbb854e72",
+      "revision": 1,
+      "rss_peak_sampled_kb": 49244,
       "sample_rate": 8000,
       "stage": "done",
       "temp_peak_bytes": 268435500,
-      "ts": 1796757044.7995925,
-      "vm_hwm_kb": 49288,
-      "vm_peak_kb": 276564,
-      "vm_rss_now_kb": 49288
+      "ts": 1796764766.39266,
+      "vm_hwm_kb": 49240,
+      "vm_peak_kb": 276588,
+      "vm_rss_now_kb": 49240
     },
     {
       "chunk_offset": 48,
       "code": "OUT_OF_BOUNDS",
       "declared_end": 156,
-      "duration_ms": 1.0,
+      "duration_ms": 0.8,
       "event": "convert",
       "file_size": 72,
       "filename": "error_oob.wav",
@@ -302,19 +309,20 @@
       "message": "LIST/wavl 内块 'data'（块头偏移 48，声明结束 156）超出 LIST 载荷结束 72",
       "offset": 48,
       "ok": false,
-      "request_id": "ddb05c8530e4",
-      "rss_peak_sampled_kb": 49296,
+      "request_id": "66d24bb71575",
+      "revision": 3,
+      "rss_peak_sampled_kb": 49268,
       "stage": "validate",
-      "ts": 1796757045.5529146,
-      "vm_hwm_kb": 49292,
-      "vm_peak_kb": 276564,
-      "vm_rss_now_kb": 49292
+      "ts": 1796764767.079002,
+      "vm_hwm_kb": 49264,
+      "vm_peak_kb": 276588,
+      "vm_rss_now_kb": 49264
     },
     {
       "chunk_offset": 36,
       "code": "MISSING_PADDING",
       "declared_end": 50,
-      "duration_ms": 1.0,
+      "duration_ms": 0.7,
       "event": "convert",
       "file_size": 49,
       "filename": "error_padding.wav",
@@ -323,18 +331,19 @@
       "message": "顶层块 'JUNK' 长度 5 为奇数，偏移 49 处缺少 1 字节 word 对齐填充",
       "offset": 49,
       "ok": false,
-      "request_id": "fa1c0248fb8b",
-      "rss_peak_sampled_kb": 49300,
+      "request_id": "e457a3587ba3",
+      "revision": 4,
+      "rss_peak_sampled_kb": 49272,
       "stage": "validate",
-      "ts": 1796757045.5557926,
-      "vm_hwm_kb": 49296,
-      "vm_peak_kb": 276564,
-      "vm_rss_now_kb": 49296
+      "ts": 1796764767.0811212,
+      "vm_hwm_kb": 49268,
+      "vm_peak_kb": 276588,
+      "vm_rss_now_kb": 49268
     },
     {
       "chunk_offset": 36,
       "code": "CHUNK_HEADER_TRUNCATED",
-      "duration_ms": 1.1,
+      "duration_ms": 0.8,
       "event": "convert",
       "file_size": 41,
       "filename": "error_trunc.wav",
@@ -343,53 +352,54 @@
       "message": "顶层块头在偏移 36 处不完整：容器内只剩 5 字节（块头需 8 字节）",
       "offset": 36,
       "ok": false,
-      "request_id": "9f18641d17b7",
-      "rss_peak_sampled_kb": 49300,
+      "request_id": "484cac905a79",
+      "revision": 5,
+      "rss_peak_sampled_kb": 49272,
       "stage": "validate",
-      "ts": 1796757045.5585234,
-      "vm_hwm_kb": 49296,
-      "vm_peak_kb": 276564,
-      "vm_rss_now_kb": 49296
+      "ts": 1796764767.083233,
+      "vm_hwm_kb": 49268,
+      "vm_peak_kb": 276588,
+      "vm_rss_now_kb": 49268
     },
     {
       "code": "FILE_NOT_FOUND",
-      "duration_ms": 0.8,
+      "duration_ms": 0.6,
       "event": "convert",
       "filename": "does_not_exist.wav",
       "message": "只读卷 /workspace/samples/input 中不存在文件 'does_not_exist.wav'",
       "offset": 0,
       "ok": false,
-      "request_id": "a9e1bcc895bb",
-      "rss_peak_sampled_kb": 49304,
+      "request_id": "78595366f96c",
+      "rss_peak_sampled_kb": 49272,
       "stage": "resolve",
-      "ts": 1796757045.5607934,
-      "vm_hwm_kb": 49300,
-      "vm_peak_kb": 276564,
-      "vm_rss_now_kb": 49300
+      "ts": 1796764767.085197,
+      "vm_hwm_kb": 49268,
+      "vm_peak_kb": 276588,
+      "vm_rss_now_kb": 49268
     }
   ],
   "server_rss": {
-    "max_request_sampled_rss_kb": 49304,
-    "max_vm_hwm_kb": 49300,
+    "max_request_sampled_rss_kb": 49272,
+    "max_vm_hwm_kb": 49268,
     "max_temp_peak_bytes": 268435500,
     "valid_ttfb_server_processing_ms": [
       {
         "filename": "valid_long_silence.wav",
-        "duration_ms": 391.7,
-        "rss_peak_sampled_kb": 47952,
-        "vm_hwm_kb": 48572,
+        "duration_ms": 685.1,
+        "rss_peak_sampled_kb": 47896,
+        "vm_hwm_kb": 48520,
         "temp_peak_bytes": 268435500
       },
       {
         "filename": "valid_long_silence.wav",
-        "duration_ms": 223.5,
-        "rss_peak_sampled_kb": 49292,
-        "vm_hwm_kb": 49288,
+        "duration_ms": 240.0,
+        "rss_peak_sampled_kb": 49244,
+        "vm_hwm_kb": 49240,
         "temp_peak_bytes": 268435500
       }
     ]
   },
-  "valid_ttfb_first_body_ms": 397.71,
+  "valid_ttfb_first_body_ms": 695.16,
   "all_checks_passed": true,
   "failed_checks": []
 }

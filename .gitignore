@@ -7,10 +7,18 @@ venv/
 
 # 运行时产物（样例输入与 manifest 很小且是交付物，需要入库）
 work/wavl-*.wav
+work/venv/
+work/bootstrap/
+work/swap-drill/
 reports/out/
 reports/metrics.jsonl
 reports/metrics.local.jsonl
+reports/metrics.swap.jsonl
 reports/server.log
+reports/swap_server.log
+reports/swap_drill.json
+reports/swap_drill.md
+reports/swap_drill_console.txt
 
 # 编辑器/系统
 .DS_Store

@@ -1,0 +1,47 @@
+# 换稿并发演练专用 Compose 编排。
+#
+# 与主 docker-compose.yml 的区别：
+#   * 输入卷指向演练目录 work/swap-drill/input（脚本在其中对同名稿做原子替换）；
+#   * work/ 与 gates/ 也挂载进容器，演练闸门文件由宿主侧脚本放置/删除；
+#   * 注入 WAVL_DRILL_GATE / WAVL_DRILL_RENDER_GATE 两个闸门（仅演练用）；
+#   * 指标与日志单独写 reports/metrics.swap.jsonl、reports/swap_server.log，
+#     不污染主交付的 metrics.jsonl；
+#   * 端口改用 8011，避免与主服务 8000 冲突。
+#
+# 用法：
+#   python3 -I scripts/make_swap_samples.py work/swap-drill/samples
+#   docker compose -f docker-compose.drill.yml up --build
+#   python3 -I scripts/run_swap_drill.py --mode docker
+services:
+  wavl-converter-drill:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wavl-converter:1.0.0
+    container_name: wavl-converter-drill
+    ports:
+      - "8011:8000"
+    volumes:
+      - ./work/swap-drill/input:/data/input:rw
+      - ./work/swap-drill/work:/data/work
+      - ./work/swap-drill/gates:/data/drill/gates
+      - ./reports:/data/reports
+    environment:
+      WAVL_INPUT_DIR: /data/input
+      WAVL_WORK_DIR: /data/work
+      WAVL_METRICS_FILE: /data/reports/metrics.swap.jsonl
+      WAVL_DRILL_GATE: /data/drill/gates/gate1
+      WAVL_DRILL_RENDER_GATE: /data/drill/gates/gate2
+      WAVL_DRILL_POSTRENDER_GATE: /data/drill/gates/gate3
+      WAVL_DRILL_GATE_TIMEOUT: "120"
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); raise SystemExit(0 if r.status==200 else 1)"
+      interval: 5s
+      timeout: 3s
+      start_period: 5s
+      retries: 20

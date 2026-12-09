@@ -3,7 +3,14 @@
 reports/out
 reports/metrics*.jsonl
 reports/server.log
+reports/swap_server.log
+reports/swap_drill.json
+reports/swap_drill.md
+reports/swap_drill_console.txt
 work/wavl-*.wav
+work/venv
+work/bootstrap
+work/swap-drill
 __pycache__
 **/__pycache__
 *.pyc

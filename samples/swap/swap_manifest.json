@@ -1,0 +1,57 @@
+{
+  "description": "换稿演练两版原稿（等长容器、不同布局/样点，各展开 256 MiB PCM）",
+  "shared_name": "recording.wavl.wav",
+  "pcm_bytes_each": 268435456,
+  "output_wav_bytes": 268435500,
+  "container_bytes_each": 98,
+  "rev_a": {
+    "file": "rev_a.wav",
+    "sample_rate": 8000,
+    "layout": "fmt + JUNK(5B,odd,padded) + LIST/wavl{ data(8 samples), slnt(1) }",
+    "inner_segments": 2,
+    "last_sample_hex_le": "3412",
+    "expected_output_sha256": "2530eb4877b993c1c0409b41fd0cbbecfcba87c8dd2bdacb98c912e61aa9ab57",
+    "offsets": {
+      "fmt_chunk": 12,
+      "junk_chunk": 36,
+      "list_chunk": 50,
+      "wavl_type": 58,
+      "data_chunk": 62,
+      "slnt_chunk": 86,
+      "file_size": 98
+    }
+  },
+  "rev_b": {
+    "file": "rev_b.wav",
+    "sample_rate": 16000,
+    "layout": "fmt + JUNK(6B,even,no pad) + LIST/wavl{ data(2), slnt(1), data(2) }",
+    "inner_segments": 3,
+    "last_sample_hex_le": "feff",
+    "expected_output_sha256": "072520f3b5c6790096a6d1db3f35e3672c2764fce96b57ab0965bba2430e5242",
+    "offsets": {
+      "fmt_chunk": 12,
+      "junk_chunk": 36,
+      "list_chunk": 50,
+      "wavl_type": 58,
+      "file_size": 98,
+      "data_chunks": [
+        62,
+        86
+      ],
+      "slnt_chunks": [
+        74
+      ]
+    }
+  },
+  "rev_b_truncated": {
+    "file": "rev_b_truncated.wav",
+    "source": "rev_b.wav",
+    "input_bytes": 44,
+    "declared_container_bytes": 98,
+    "expected_error": {
+      "code": "TRUNCATED",
+      "offset": 44,
+      "note": "RIFF 声明结束于原 rev_b 容器尾，实体被截断"
+    }
+  }
+}
